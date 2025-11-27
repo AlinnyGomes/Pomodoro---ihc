@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro IHC</title>
+    <link rel="stylesheet" href="styles.css">
+    </head>
+<body data-theme="light">
+    <header>
+        <h1>⏰ Relógio Pomodoro</h1>
+    </header>
+
+    <main class="pomodoro-container">
+        <section class="controls">
+            <button id="toggle-theme" aria-label="Alternar Modo Claro/Escuro" title="Alternar Modo">🌙</button>
+            <div class="font-adjust">
+                <button id="font-decrease" aria-label="Diminuir Tamanho da Fonte" title="Diminuir Fonte">A-</button>
+                <button id="font-increase" aria-label="Aumentar Tamanho da Fonte" title="Aumentar Fonte">A+</button>
+            </div>
+        </section>
+
+        <section class="timer-display" role="timer" aria-live="polite">
+            <div id="timer-label">Foco</div>
+            <div id="time">25:00</div>
+        </section>
+
+        <section class="action-buttons">
+            <button id="start-btn" aria-label="Iniciar Temporizador" title="Iniciar">Iniciar</button>
+            <button id="pause-btn" aria-label="Pausar Temporizador" title="Pausar">Pausar</button>
+            <button id="reset-btn" aria-label="Reiniciar Temporizador" title="Reiniciar">Reiniciar</button>
+        </section>
+
+        <section class="phase-buttons">
+            <button data-phase="focus" class="active" title="Modo Foco">Foco (25m)</button>
+            <button data-phase="short-break" title="Pausa Curta">Pausa Curta (5m)</button>
+            <button data-phase="long-break" title="Pausa Longa">Pausa Longa (15m)</button>
+        </section>
+    </main>
+
+
+    <script src="script.js"></script>
+</body>
+</html>

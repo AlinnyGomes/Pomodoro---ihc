@@ -1,0 +1,172 @@
+/* Variáveis para Design de Alto Contraste (IHC/Acessibilidade) */
+:root {
+    /* Padrões: Modo Claro */
+    --color-bg: #f4f4f9;        /* Fundo claro, suave */
+    --color-text: #1c1c1c;      /* Texto escuro, alto contraste (Taxa 18:1 contra o BG) */
+    --color-primary: #4a90e2;   /* Azul para ações/foco */
+    --color-secondary: #ff6b6b; /* Vermelho para pausas/alerta */
+    --color-button-bg: #e0e0e0; /* Fundo de botão neutro */
+    --color-button-hover: #cccccc;
+    --font-size-base: 16px;     /* Tamanho de fonte padrão */
+}
+
+/* Modo Escuro (Aplicado quando body tem data-theme="dark") */
+body[data-theme="dark"] {
+    --color-bg: #1e1e1e;        /* Fundo escuro */
+    --color-text: #f0f0f0;      /* Texto claro, alto contraste (Taxa 18:1 contra o BG) */
+    --color-primary: #79a6dc;   /* Azul ligeiramente mais claro para manter contraste */
+    --color-secondary: #ff8e8e; /* Vermelho ligeiramente mais claro */
+    --color-button-bg: #333333; /* Fundo de botão escuro */
+    --color-button-hover: #444444;
+}
+
+
+/* RESET BÁSICO */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ESTILOS DO CORPO (Aplicando o tema e a fonte ajustável) */
+body {
+    font-family: 'Arial', sans-serif; /* Fonte legível (Ergonomia Visual) */
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s, font-size 0.3s; /* Transição suave */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    font-size: var(--font-size-base); /* A fonte do corpo será o ponto de ajuste */
+}
+
+.pomodoro-container {
+    max-width: 450px; /* Limite de largura para legibilidade (Ergonomia) */
+    width: 90%;
+    text-align: center;
+    background: var(--color-button-bg);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* DISPLAY DO RELÓGIO (Feedback Visual Claro) */
+.timer-display {
+    margin: 30px 0;
+    padding: 20px;
+    border: 5px solid var(--color-primary);
+    border-radius: 10px;
+}
+
+#time {
+    font-size: 5rem; /* Fonte grande para visibilidade imediata (Ergonomia Visual) */
+    font-weight: bold;
+    color: var(--color-primary);
+}
+
+#timer-label {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+/* ESTILO DOS BOTÕES (Usabilidade: Botões Clicáveis e Feedback) */
+button {
+    padding: 10px 20px;
+    margin: 5px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.2s, transform 0.1s;
+    background-color: var(--color-button-bg);
+    color: var(--color-text);
+    min-width: 100px; /* Tamanho mínimo para área de clique (Ergonomia Física) */
+}
+
+button:hover {
+    background-color: var(--color-button-hover);
+    transform: translateY(-1px);
+}
+
+.action-buttons button {
+    background-color: var(--color-primary);
+    color: var(--color-bg); /* Cor de texto em contraste com o primário */
+    font-weight: bold;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+}
+
+.action-buttons button:hover {
+    background-color: var(--color-primary);
+    filter: brightness(1.1);
+}
+
+/* BOTÕES DE FASE */
+.phase-buttons button {
+    background-color: var(--color-button-bg);
+    color: var(--color-text);
+}
+
+.phase-buttons button.active {
+    background-color: var(--color-secondary);
+    color: var(--color-bg);
+    font-weight: bold;
+}
+
+/* CONTROLES DE ACESSIBILIDADE */
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+#toggle-theme {
+    font-size: 1.5rem;
+    min-width: 50px;
+    padding: 5px;
+}
+
+.font-adjust button {
+    font-size: 1.2rem;
+    min-width: 40px;
+    padding: 5px 10px;
+}
+
+/* RESPONSIVIDADE (IHC: Adaptabilidade) */
+@media (max-width: 600px) {
+    .pomodoro-container {
+        width: 100%;
+        padding: 20px 10px;
+    }
+
+    #time {
+        font-size: 3.5rem; /* Reduz a fonte do tempo em telas pequenas */
+    }
+
+    .action-buttons {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .action-buttons button {
+        margin: 5px 0;
+        width: 100%;
+    }
+
+    .phase-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 10px;
+    }
+
+    .phase-buttons button {
+        flex-grow: 1; /* Permite que os botões se expandam */
+        min-width: 100px;
+    }
+}
